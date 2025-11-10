@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lock-In - Focus & Task Manager</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎯 Lock-In</h1>
+            <p class="subtitle">Focus Mode & Task Manager</p>
+        </header>
+
+        <!-- Focus Timer Section -->
+        <section class="focus-section">
+            <h2>Focus Timer</h2>
+            <div class="timer-display">
+                <div class="time" id="timerDisplay">25:00</div>
+                <div class="timer-controls">
+                    <button id="startTimer" class="btn btn-primary">Start Focus</button>
+                    <button id="pauseTimer" class="btn btn-secondary" disabled>Pause</button>
+                    <button id="resetTimer" class="btn btn-secondary">Reset</button>
+                </div>
+                <div class="timer-presets">
+                    <button class="preset-btn" data-minutes="25">25 min</button>
+                    <button class="preset-btn" data-minutes="45">45 min</button>
+                    <button class="preset-btn" data-minutes="60">60 min</button>
+                </div>
+            </div>
+            <div class="focus-stats">
+                <span>Focus Sessions Today: <strong id="sessionCount">0</strong></span>
+            </div>
+        </section>
+
+        <!-- Task Management Section -->
+        <section class="task-section">
+            <h2>Task Management</h2>
+
+            <!-- Add Task Form -->
+            <div class="add-task-form">
+                <input type="text" id="taskTitle" placeholder="Enter task title..." />
+                <select id="taskCategory">
+                    <option value="self">Self-Assigned</option>
+                    <option value="work">Work Task</option>
+                </select>
+                <input type="datetime-local" id="taskSchedule" />
+                <button id="addTask" class="btn btn-primary">Add Task</button>
+            </div>
+
+            <!-- Task Filters -->
+            <div class="task-filters">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="self">Self-Assigned</button>
+                <button class="filter-btn" data-filter="work">Work</button>
+                <button class="filter-btn" data-filter="scheduled">Scheduled</button>
+            </div>
+
+            <!-- Task Lists -->
+            <div class="tasks-container">
+                <div class="task-list" id="taskList">
+                    <!-- Tasks will be dynamically added here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Upcoming Reminders Section -->
+        <section class="reminders-section">
+            <h2>Upcoming Reminders</h2>
+            <div id="remindersList" class="reminders-list">
+                <!-- Reminders will be displayed here -->
+            </div>
+        </section>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
